@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metro Officer Test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #18181b;
+        background: #e5e7eb;
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      .layout {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid #d4d4d8;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .login-wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 430px;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid #d4d4d8;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .muted {
+        color: #52525b;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .input,
+      .textarea {
+        width: 100%;
+        border: 1px solid #d4d4d8;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+        background: white;
+        outline: none;
+      }
+
+      .input:focus,
+      .textarea:focus {
+        border-color: #0f172a;
+      }
+
+      .textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .button-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .button,
+      .button-secondary,
+      .button-danger {
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button {
+        border: none;
+        background: #0f172a;
+        color: white;
+      }
+
+      .button-secondary {
+        border: 1px solid #d4d4d8;
+        background: white;
+        color: #18181b;
+      }
+
+      .button-danger {
+        border: none;
+        background: #991b1b;
+        color: white;
+      }
+
+      .button:disabled,
+      .button-secondary:disabled,
+      .button-danger:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .question-box {
+        border: 1px solid #e4e4e7;
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 18px;
+        background: white;
+      }
+
+      .option {
+        width: 100%;
+        text-align: left;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #d4d4d8;
+        background: white;
+        cursor: pointer;
+        margin-bottom: 10px;
+        font-size: 14px;
+        transition: 0.15s ease;
+      }
+
+      .option:hover {
+        background: #f4f4f5;
+      }
+
+      .option.active {
+        background: #dcfce7;
+        border-color: #16a34a;
+        color: #166534;
+        font-weight: 700;
+      }
+
+      .progress-outer {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: #e4e4e7;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+
+      .progress-inner {
+        height: 100%;
+        background: #0f172a;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #e4e4e7;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .warn {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 12px;
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .submission-item {
+        border: 1px solid #e4e4e7;
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 12px;
+        background: white;
+        cursor: pointer;
+        transition: 0.15s ease;
+      }
+
+      .submission-item:hover {
+        background: #f8fafc;
+      }
+
+      .header-center {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .small {
+        font-size: 13px;
+      }
+
+      .thank-you {
+        text-align: center;
+        padding: 40px 10px;
+      }
+
+      .thank-you-signature {
+        margin-top: 18px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      const USERS = [
+        {
+          username: "Trainee",
+          password: "Metro",
+          role: "admin",
+          displayName: "Trainee",
+        },
+        {
+          username: "Leitung",
+          password: "Leitung22312",
+          role: "editor",
+          displayName: "Leitung",
+        },
+      ];
+
+      const QUESTIONS = [
+        {
+          id: "q1",
+          type: "single",
+          title: "Wie viele Officer fahren mindestens gemeinsam auf Streife?",
+          options: ["Alleine", "Zu zweit", "Zu dritt", "Je nach Lage beliebig"],
+        },
+        {
+          id: "q2",
+          type: "single",
+          title:
+            "Welche Aufgabe übernimmt die Metro-Division primär bei laufenden Einsätzen?",
+          options: [
+            "Eigenständiges Stürmen des Gebäudes",
+            "Absicherung des Einsatzortes sowie Unterstützung anderer Einheiten",
+            "Ausschließlich Verfolgung der Täter",
+            "Leitung des gesamten Einsatzes",
+          ],
+        },
+        {
+          id: "q3",
+          type: "multi",
+          title:
+            "Welche Maßnahmen sind bei Eintreffen an einem Einsatzort durch die Metro-Division durchzuführen?",
+          options: [
+            "Überprüfung der umliegenden Gebäude auf mögliche Bedrohungen",
+            "Kontrolle von Dächern und erhöhten Positionen",
+            "Ignorieren der Umgebung und direktes Eingreifen",
+            "Beobachtung möglicher Fluchtwege (z. B. Berge / Hinterbereiche)",
+            "Warten im Fahrzeug ohne Lageeinschätzung",
+          ],
+        },
+        {
+          id: "q4",
+          type: "single",
+          title:
+            "Nach wie vielen Minuten blutet ein TV ohne Stabilisierung aus?",
+          options: ["5 Minuten", "10 Minuten", "15 Minuten", "30 Minuten"],
+        },
+        {
+          id: "q5",
+          type: "single",
+          title:
+            "Wie viele Verwarnungen führen zum Ausschluss aus der Metro-Division?",
+          options: ["1", "2", "3", "4"],
+        },
+
+        {
+          id: "q6",
+          type: "multi",
+          title:
+            "Welche der folgenden Handlungen im Umgang mit Dienst-Equipment stellen einen Verstoß gegen die Vorschriften dar?",
+          options: [
+            "Weitergabe von Ausrüstung an unbefugte Personen",
+            "Verkauf oder Tausch von Dienst-Equipment",
+            "Ordnungsgemäße Nutzung im Einsatz",
+            "Unsachgemäßer Gebrauch der Ausrüstung",
+            "Eigenständige Modifikation ohne Vorschrift",
+          ],
+        },
+        {
+          id: "q7",
+          type: "single",
+          title: "Wann darf die Langwaffe verwendet werden?",
+          options: [
+            "Immer im Einsatz",
+            "Nur wenn man sich sicherer fühlt",
+            "Nur mit Freigabe der Einsatzleitung bzw. nach Funkfreigabe, wenn keine Einsatzleitung vorhanden ist",
+            "Nur während Streifenfahrten",
+          ],
+        },
+        {
+          id: "q8",
+          type: "single",
+          title:
+            "Welche Maßnahme ist bei einer Festnahme grundsätzlich die erste Wahl?",
+          options: [
+            "Schusswaffe",
+            "Taser",
+            "Schlagstock",
+            "Direkter Zugriff ohne Ansprache",
+          ],
+        },
+        {
+          id: "q9",
+          type: "multi",
+          title: "Welches Verhalten ist im Einsatz vorgeschrieben?",
+          options: [
+            "Ruhig und durchdacht handeln",
+            "Hektisch reagieren, damit man schneller ist",
+            "Auf Einsatzleitung und Vorgesetzte hören",
+            "Ständig in Bewegung bleiben",
+            "Aus der zweiten Reihe schießen",
+          ],
+        },
+        {
+          id: "q10",
+          type: "single",
+          title:
+            "Wie ist bei Konvois, wenn möglich, die Absicherung grundsätzlich aufgebaut?",
+          options: [
+            "Nur ein Fahrzeug direkt beim Bus",
+            "Späher, Leitfahrzeug sowie Schutzfahrzeuge vor und hinter dem Transport",
+            "Nur Helikopter-Begleitung",
+            "Keine feste Konvoi-Struktur erforderlich",
+          ],
+        },
+
+        {
+          id: "q11",
+          type: "text",
+          title:
+            "Welche Schritte sind nach einer erfolgreichen Festnahme im SG durchzuführen?",
+          placeholder: "Beschreibe die Schritte möglichst vollständig...",
+        },
+        {
+          id: "q12",
+          type: "text",
+          title:
+            "Situation: Du kommst zu einem Bankraub. Ein Officer wird angeschossen und liegt offen im Schussfeld. Was machst du?",
+          placeholder: "Beschreibe dein taktisches Vorgehen...",
+        },
+        {
+          id: "q13",
+          type: "text",
+          title:
+            "Situation: Ein Zivilist nähert sich aggressiv einer VIP-Person. Wie gehst du vor?",
+          placeholder: "Erkläre die einzelnen Stufen deines Vorgehens...",
+        },
+        {
+          id: "q14",
+          type: "text",
+          title:
+            "Situation: Es kommt zu einer Schießerei, aber es gibt keine Einsatzleitung. Wie verhältst du dich in Bezug auf die Langwaffe?",
+          placeholder: "Beschreibe dein Vorgehen und deine Begründung...",
+        },
+      ];
+
+      const PAGES = [
+        { id: "general", type: "general", title: "Allgemeine Angaben" },
+        {
+          id: "page1",
+          type: "questions",
+          title: "Fragenblock 1",
+          questionIds: ["q1", "q2", "q3", "q4", "q5"],
+        },
+        {
+          id: "page2",
+          type: "questions",
+          title: "Fragenblock 2",
+          questionIds: ["q6", "q7", "q8", "q9", "q10"],
+        },
+        {
+          id: "page3",
+          type: "questions",
+          title: "Situations- und Textfragen",
+          questionIds: ["q11", "q12", "q13", "q14"],
+        },
+        { id: "review", type: "review", title: "Übersicht" },
+      ];
+
+      const state = {
+        user: null,
+        loginError: "",
+        auth: { username: "", password: "" },
+        generalData: { name: "", dienstnummer: "", rang: "" },
+        answers: {},
+        pageIndex: 0,
+        submitted: false,
+        selectedSubmissionId: null,
+        submissions: loadSubmissions(),
+        showValidationWarning: false,
+      };
+
+      function loadSubmissions() {
+        try {
+          const saved = localStorage.getItem("metro_officer_tests");
+          return saved ? JSON.parse(saved) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSubmissions() {
+        localStorage.setItem(
+          "metro_officer_tests",
+          JSON.stringify(state.submissions)
+        );
+      }
+
+      function getQuestionById(id) {
+        return QUESTIONS.find((question) => question.id === id);
+      }
+
+      function getQuestionsForPage(page) {
+        if (!page || page.type !== "questions") return [];
+        return page.questionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function isAnswered(question, value) {
+        if (question.type === "text")
+          return typeof value === "string" && value.trim().length > 0;
+        if (question.type === "single")
+          return typeof value === "string" && value.trim().length > 0;
+        if (question.type === "multi")
+          return Array.isArray(value) && value.length > 0;
+        return false;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function currentPage() {
+        return PAGES[state.pageIndex];
+      }
+
+      function currentPageQuestions() {
+        return getQuestionsForPage(currentPage());
+      }
+
+      function currentPageValid() {
+        const page = currentPage();
+
+        if (page.type === "general") {
+          return (
+            state.generalData.name.trim().length > 0 &&
+            state.generalData.dienstnummer.trim().length > 0 &&
+            state.generalData.rang.trim().length > 0
+          );
+        }
+
+        if (page.type === "questions") {
+          return currentPageQuestions().every((question) =>
+            isAnswered(question, state.answers[question.id])
+          );
+        }
+
+        return true;
+      }
+
+      function renderLogin() {
+        return `
+        <div class="login-wrap">
+          <div class="login-card">
+            <h2>Login</h2>
+
+            <div style="margin-bottom:12px;">
+              <label>Benutzername</label>
+              <input class="input" id="login-username" value="${escapeHtml(
+                state.auth.username
+              )}" placeholder="Benutzername" />
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <label>Passwort</label>
+              <input type="password" class="input" id="login-password" value="${escapeHtml(
+                state.auth.password
+              )}" placeholder="Passwort" />
+            </div>
+
+            ${
+              state.loginError
+                ? `<p style="color:#dc2626;">${escapeHtml(
+                    state.loginError
+                  )}</p>`
+                : ""
+            }
+
+            <button class="button" data-action="login">Einloggen</button>
+          </div>
+        </div>
+      `;
+      }
+
+      function renderQuestion(question, index) {
+        if (question.type === "text") {
+          return `
+          <div class="question-box">
+            <h3>${index + 1}. ${escapeHtml(question.title)}</h3>
+            <textarea class="textarea" data-text-question="${
+              question.id
+            }" placeholder="${escapeHtml(
+            question.placeholder || ""
+          )}">${escapeHtml(state.answers[question.id] || "")}</textarea>
+          </div>
+        `;
+        }
+
+        const buttons = question.options
+          .map((option) => {
+            const active =
+              question.type === "single"
+                ? state.answers[question.id] === option
+                : Array.isArray(state.answers[question.id]) &&
+                  state.answers[question.id].includes(option);
+
+            return `
+          <button
+            type="button"
+            class="option ${active ? "active" : ""}"
+            data-question-id="${question.id}"
+            data-question-type="${question.type}"
+            data-option="${escapeHtml(option)}"
+          >
+            ${escapeHtml(option)}
+          </button>
+        `;
+          })
+          .join("");
+
+        return `
+        <div class="question-box">
+          <h3>${index + 1}. ${escapeHtml(question.title)}</h3>
+          ${buttons}
+        </div>
+      `;
+      }
+
+      function renderReview() {
+        const answersHtml = QUESTIONS.map((question, index) => {
+          const value = state.answers[question.id];
+          const text = Array.isArray(value) ? value.join(", ") : value || "";
+
+          return `
+          <div style="margin-bottom:14px;">
+            <div class="muted small">${index + 1}. ${escapeHtml(
+            question.title
+          )}</div>
+            <div style="font-weight:700;">${escapeHtml(text)}</div>
+          </div>
+        `;
+        }).join("");
+
+        return `
+        <div class="question-box">
+          <div><strong>Name:</strong> ${escapeHtml(
+            state.generalData.name
+          )}</div>
+          <div><strong>Dienstnummer:</strong> ${escapeHtml(
+            state.generalData.dienstnummer
+          )}</div>
+          <div><strong>Rang:</strong> ${escapeHtml(
+            state.generalData.rang
+          )}</div>
+          <hr style="margin:16px 0;" />
+          ${answersHtml}
+        </div>
+      `;
+      }
+
+      function renderSidebar() {
+        if (!state.user || state.user.role !== "editor") {
+          return `
+          <div class="card">
+            <h3>Eingegangene Antworten</h3>
+            <p class="muted">Nur die Leitung kann eingegangene Antworten sehen.</p>
+          </div>
+        `;
+        }
+
+        if (!state.submissions.length) {
+          return `
+          <div class="card">
+            <h3>Eingegangene Antworten</h3>
+            <p class="muted">Noch keine Einträge vorhanden.</p>
+          </div>
+        `;
+        }
+
+        const selected = state.submissions.find(
+          (entry) => entry.id === state.selectedSubmissionId
+        );
+
+        if (selected) {
+          const detailsHtml = QUESTIONS.map((question, index) => {
+            const value = selected.answers[question.id];
+            const text = Array.isArray(value) ? value.join(", ") : value || "";
+
+            return `
+            <div style="margin-bottom:14px;">
+              <div class="muted small">${index + 1}. ${escapeHtml(
+              question.title
+            )}</div>
+              <div style="font-weight:700;">${escapeHtml(text)}</div>
+            </div>
+          `;
+          }).join("");
+
+          return `
+          <div class="card">
+            <h3>Eingegangene Antworten</h3>
+            <div style="margin-bottom:12px;">
+              <button class="button-secondary" data-action="back-to-list">Zurück zur Liste</button>
+            </div>
+            <div class="question-box" style="margin-bottom:0;">
+              <div><strong>Name:</strong> ${escapeHtml(
+                selected.generalData.name
+              )}</div>
+              <div><strong>Dienstnummer:</strong> ${escapeHtml(
+                selected.generalData.dienstnummer
+              )}</div>
+              <div><strong>Rang:</strong> ${escapeHtml(
+                selected.generalData.rang
+              )}</div>
+              <div class="muted small" style="margin-top:6px;">Eingereicht am ${escapeHtml(
+                selected.createdAt
+              )}</div>
+              <hr style="margin:16px 0;" />
+              ${detailsHtml}
+            </div>
+          </div>
+        `;
+        }
+
+        const listHtml = state.submissions
+          .map(
+            (entry) => `
+        <div class="submission-item" data-submission-id="${entry.id}">
+          <div><strong>${escapeHtml(entry.generalData.name)}</strong></div>
+          <div class="muted small" style="margin-top:4px;">Dienstnummer: ${escapeHtml(
+            entry.generalData.dienstnummer
+          )}</div>
+          <div class="muted small">Rang: ${escapeHtml(
+            entry.generalData.rang
+          )}</div>
+          <div class="muted small" style="margin-top:6px;">Eingereicht am ${escapeHtml(
+            entry.createdAt
+          )}</div>
+        </div>
+      `
+          )
+          .join("");
+
+        return `
+        <div class="card">
+          <h3>Eingegangene Antworten</h3>
+          ${listHtml}
+        </div>
+      `;
+      }
+
+      function renderApp() {
+        const page = currentPage();
+        const progress = Math.round(
+          ((state.pageIndex + 1) / PAGES.length) * 100
+        );
+        const canSubmit = state.user && state.user.role === "admin";
+
+        let pageHtml = "";
+
+        if (page.type === "general") {
+          pageHtml = `
+          <div class="question-box">
+            <div style="margin-bottom:12px;">
+              <label>Name</label>
+              <input class="input" id="general-name" value="${escapeHtml(
+                state.generalData.name
+              )}" placeholder="Name eingeben" />
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <label>Dienstnummer</label>
+              <input class="input" id="general-dienstnummer" value="${escapeHtml(
+                state.generalData.dienstnummer
+              )}" placeholder="Dienstnummer eingeben" />
+            </div>
+
+            <div>
+              <label>Rang</label>
+              <input class="input" id="general-rang" value="${escapeHtml(
+                state.generalData.rang
+              )}" placeholder="Rang eingeben" />
+            </div>
+          </div>
+        `;
+        } else if (page.type === "questions") {
+          pageHtml = currentPageQuestions()
+            .map((question, index) => renderQuestion(question, index))
+            .join("");
+        } else {
+          pageHtml = renderReview();
+        }
+
+        let contentHtml = "";
+
+        if (!state.submitted) {
+          contentHtml = `
+          <div class="top-row">
+            <div>
+              <h2 style="margin-bottom:6px;">Metro Officer Test</h2>
+              <p class="muted" style="margin-bottom:0;">Bitte beantworte alle Fragen vollständig.</p>
+            </div>
+            <div class="top-actions">
+              <div class="badge">${escapeHtml(state.user.displayName)}</div>
+              <button class="button-danger" data-action="logout">Logout</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:#71717a;">
+              <span>Seite ${state.pageIndex + 1} von ${PAGES.length}</span>
+              <span>${progress}%</span>
+            </div>
+            <div class="progress-outer">
+              <div class="progress-inner" style="width:${progress}%"></div>
+            </div>
+          </div>
+
+          <div class="header-center">
+            <h1 style="margin-bottom:8px;">Metro Officer Test</h1>
+            <p class="muted" style="margin-bottom:0;">${escapeHtml(
+              page.title
+            )}</p>
+          </div>
+
+          ${pageHtml}
+
+          <div class="button-row">
+            <button class="button-secondary" data-action="back" ${
+              state.pageIndex === 0 ? "disabled" : ""
+            }>Zurück</button>
+            ${
+              state.pageIndex < PAGES.length - 1
+                ? `<button class="button" data-action="next">Weiter</button>`
+                : `<button class="button" data-action="submit" ${
+                    !canSubmit ? "disabled" : ""
+                  }>Absenden</button>`
+            }
+          </div>
+
+          ${
+            state.showValidationWarning
+              ? `<div class="warn">Bitte fülle alle Pflichtfelder auf dieser Seite aus.</div>`
+              : ""
+          }
+        `;
+        } else {
+          contentHtml = `
+          <div class="thank-you">
+            <h2>Vielen Dank</h2>
+            <p class="muted" style="max-width:680px;margin:0 auto 18px;">
+              Du bist jetzt fertig. Wir überprüfen nun deinen Test und melden uns dann bei dir.
+            </p>
+            <p class="thank-you-signature">MFG eure Metro leitung</p>
+            <div style="margin-top:18px;">
+              <button class="button" data-action="restart">Neuen Test starten</button>
+              <button class="button-danger" data-action="logout" style="margin-left:10px;">Logout</button>
+            </div>
+          </div>
+        `;
+        }
+
+        return `
+        <div class="page">
+          <div class="layout">
+            <div class="card">
+              ${contentHtml}
+            </div>
+            <div>
+              ${renderSidebar()}
+            </div>
+          </div>
+        </div>
+      `;
+      }
+
+      function handleAction(action) {
+        if (action === "login") {
+          const username = document.getElementById("login-username");
+          const password = document.getElementById("login-password");
+          state.auth.username = username ? username.value : "";
+          state.auth.password = password ? password.value : "";
+
+          const match = USERS.find(
+            (entry) =>
+              entry.username === state.auth.username.trim() &&
+              entry.password === state.auth.password
+          );
+
+          if (!match) {
+            state.loginError =
+              "Login fehlgeschlagen. Bitte prüfe Benutzername und Passwort.";
+            render();
+            return;
+          }
+
+          state.user = match;
+          state.loginError = "";
+          render();
+          return;
+        }
+
+        if (action === "logout") {
+          state.user = null;
+          state.loginError = "";
+          state.auth = { username: "", password: "" };
+          state.generalData = { name: "", dienstnummer: "", rang: "" };
+          state.answers = {};
+          state.pageIndex = 0;
+          state.submitted = false;
+          state.showValidationWarning = false;
+          render();
+          return;
+        }
+
+        if (action === "back") {
+          state.showValidationWarning = false;
+          if (state.pageIndex > 0) state.pageIndex -= 1;
+          render();
+          return;
+        }
+
+        if (action === "next") {
+          readCurrentInputs();
+
+          if (!currentPageValid()) {
+            state.showValidationWarning = true;
+            render();
+            return;
+          }
+
+          state.showValidationWarning = false;
+          if (state.pageIndex < PAGES.length - 1) state.pageIndex += 1;
+          render();
+          return;
+        }
+
+        if (action === "submit") {
+          readCurrentInputs();
+
+          if (!state.user || state.user.role !== "admin") {
+            render();
+            return;
+          }
+
+          const newEntry = {
+            id: Date.now(),
+            createdAt: new Date().toLocaleString("de-DE"),
+            generalData: { ...state.generalData },
+            answers: JSON.parse(JSON.stringify(state.answers)),
+          };
+
+          state.submissions.unshift(newEntry);
+          saveSubmissions();
+          state.submitted = true;
+          state.showValidationWarning = false;
+          render();
+          return;
+        }
+
+        if (action === "restart") {
+          state.generalData = { name: "", dienstnummer: "", rang: "" };
+          state.answers = {};
+          state.pageIndex = 0;
+          state.submitted = false;
+          state.showValidationWarning = false;
+          render();
+          return;
+        }
+
+        if (action === "back-to-list") {
+          state.selectedSubmissionId = null;
+          render();
+        }
+      }
+
+      function readCurrentInputs() {
+        const name = document.getElementById("general-name");
+        const dn = document.getElementById("general-dienstnummer");
+        const rang = document.getElementById("general-rang");
+
+        if (name) state.generalData.name = name.value;
+        if (dn) state.generalData.dienstnummer = dn.value;
+        if (rang) state.generalData.rang = rang.value;
+
+        document.querySelectorAll("[data-text-question]").forEach((el) => {
+          state.answers[el.dataset.textQuestion] = el.value;
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        const actionBtn = e.target.closest("[data-action]");
+        if (actionBtn) {
+          handleAction(actionBtn.dataset.action);
+          return;
+        }
+
+        const optionBtn = e.target.closest("[data-question-id]");
+        if (optionBtn) {
+          const questionId = optionBtn.dataset.questionId;
+          const questionType = optionBtn.dataset.questionType;
+          const optionValue = optionBtn.dataset.option;
+
+          if (questionType === "single") {
+            state.answers[questionId] = optionValue;
+          } else {
+            const current = Array.isArray(state.answers[questionId])
+              ? state.answers[questionId]
+              : [];
+            if (current.includes(optionValue)) {
+              state.answers[questionId] = current.filter(
+                (item) => item !== optionValue
+              );
+            } else {
+              state.answers[questionId] = [...current, optionValue];
+            }
+          }
+
+          state.showValidationWarning = false;
+          render();
+          return;
+        }
+
+        const submissionItem = e.target.closest("[data-submission-id]");
+        if (submissionItem) {
+          state.selectedSubmissionId = Number(
+            submissionItem.dataset.submissionId
+          );
+          render();
+        }
+      });
+
+      function render() {
+        const app = document.getElementById("app");
+        app.innerHTML = state.user ? renderApp() : renderLogin();
+      }
+
+      render();
+    </script>
+  </body>
+</html>
